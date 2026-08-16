@@ -1,0 +1,56 @@
+---
+index: "[LEX-01]"
+title: Lexora
+oneLiner: "RAG-based legal research assistant for Indian law."
+stack:
+  - FastAPI
+  - BGE embeddings
+  - cross-encoder rerank
+  - RAGAS
+  - Next.js / Vercel AI SDK
+  - Docker
+  - Langfuse
+  - GCP Cloud Run
+demo: "https://lexora.cvijay.dev"
+status: "V1 live"
+order: 1
+---
+
+## Problem
+
+Legal research is slow, and answers are only useful if they're traceable to sources. A lawyer can't act on a confident paragraph with no citation behind it.
+
+## Architecture
+
+A FastAPI backend embeds documents with BGE into a vector store, then reranks retrieved chunks with a cross-encoder before they reach the model. Reranking is where retrieval quality is won or lost. RAGAS runs continuous evaluation so regressions surface as numbers, not vibes. The frontend is a streaming Next.js chat. Observability runs through Langfuse, CI/CD through GitHub Actions, deployed on Cloud Run.
+
+<ArchDiagram steps={[
+  { label: "Query", desc: "user question" },
+  { label: "BGE embed", desc: "vector store" },
+  { label: "Cross-encoder rerank", desc: "top-k chunks" },
+  { label: "Grounded answer", desc: "streamed + cited" }
+]} />
+
+## Evidence
+
+The improvement over the baseline is itself the signal. Every number below comes from RAGAS in CI.
+
+<Chart
+  type="bar"
+  title="RAGAS · BASELINE vs V1"
+  data={[
+    { name: "Faithfulness", baseline: 0.84, "V1": 0.93 },
+    { name: "Ctx Precision", baseline: 0.75, "V1": 0.87 },
+    { name: "Ctx Recall", baseline: 0.75, "V1": 0.89 }
+  ]}
+/>
+
+<MetricGrid>
+  <MetricBox label="Faithfulness" value="0.93" baseline="0.84" source="RAGAS" />
+  <MetricBox label="Context Precision" value="0.87" baseline="0.75" source="RAGAS" />
+  <MetricBox label="Context Recall" value="0.89" baseline="0.75" source="RAGAS" />
+</MetricGrid>
+
+<Callout type="note">
+Reranking did most of the work: a cross-encoder scoring each chunk against the query directly, not just by vector proximity, is what moved context precision from 0.75 to 0.87.
+</Callout>

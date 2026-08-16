@@ -1,0 +1,18 @@
+/node_modules
+/.next
+/out
+/build
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+.DS_Store
+.vercel
+/.venv
+__pycache__
+
+# Playwright visual-review artifacts (safe to delete)
+/.playwright-mcp
+/*.png
+
+# crash dumps / stray junk
+*.stackdump

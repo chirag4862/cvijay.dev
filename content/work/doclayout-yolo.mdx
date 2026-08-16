@@ -1,0 +1,44 @@
+---
+index: "[DOC-01]"
+title: DocLayout-YOLO
+oneLiner: "Fine-tuned YOLOv8 that detects a document page's semantic layout and extracts its text."
+stack:
+  - YOLOv8 (fine-tuned)
+  - ONNX Runtime
+  - PaddleOCR
+  - OpenCV
+  - Streamlit
+demo: "https://doclayout-yolo.streamlit.app"
+github: "https://github.com/chirag4862/doclayout-yolo"
+status: "MIT · v1.0.0"
+order: 2
+---
+
+## Problem
+
+Raw scanned and digital pages are unstructured. Downstream document AI needs regions, titles, tables, figures, text, cleanly separated before anything else can work.
+
+## Architecture
+
+A fine-tuned YOLOv8 model exported to ONNX for cross-platform CPU/CUDA inference detects 11 region classes. PaddleOCR then extracts text per region, and the model outputs structured JSON with bounding boxes, confidence, and text: the clean substrate the rest of a document pipeline can build on.
+
+<ArchDiagram steps={[
+  { label: "Page image", desc: "scanned or digital" },
+  { label: "YOLOv8 → ONNX", desc: "11 region classes" },
+  { label: "PaddleOCR", desc: "text per region" },
+  { label: "Structured JSON", desc: "boxes · conf · text" }
+]} />
+
+## Evidence
+
+<MetricGrid>
+  <MetricBox label="Region classes" value="11" source="detection" />
+  <MetricBox label="Per-region confidence" value="~80–96%" source="sample outputs" />
+  <MetricBox label="Runtime" value="ONNX" source="CPU / CUDA" />
+</MetricGrid>
+
+<Callout type="tip">
+The 11 classes: Title, Section-header, Text, Table, List-item, Caption, Page-header, Page-footer, Footnote, Picture, Formula.
+</Callout>
+
+DocLayout-YOLO structures a document; Lexora reasons over the structured result and cites its sources. Together they're one document-AI story, raw page to grounded answer.
