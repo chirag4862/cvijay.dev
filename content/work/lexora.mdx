@@ -24,26 +24,13 @@ Legal research is slow, and answers are only useful if they're traceable to sour
 
 A FastAPI backend embeds documents with BGE into a vector store, then reranks retrieved chunks with a cross-encoder before they reach the model. Reranking is where retrieval quality is won or lost. RAGAS runs continuous evaluation so regressions surface as numbers, not vibes. The frontend is a streaming Next.js chat. Observability runs through Langfuse, CI/CD through GitHub Actions, deployed on Cloud Run.
 
-<ArchDiagram steps={[
-  { label: "Query", desc: "user question" },
-  { label: "BGE embed", desc: "vector store" },
-  { label: "Cross-encoder rerank", desc: "top-k chunks" },
-  { label: "Grounded answer", desc: "streamed + cited" }
-]} />
+<ArchDiagram steps='[{"label":"Query","desc":"user question"},{"label":"BGE embed","desc":"vector store"},{"label":"Cross-encoder rerank","desc":"top-k chunks"},{"label":"Grounded answer","desc":"streamed + cited"}]' />
 
 ## Evidence
 
 The improvement over the baseline is itself the signal. Every number below comes from RAGAS in CI.
 
-<Chart
-  type="bar"
-  title="RAGAS · BASELINE vs V1"
-  data={[
-    { name: "Faithfulness", baseline: 0.84, "V1": 0.93 },
-    { name: "Ctx Precision", baseline: 0.75, "V1": 0.87 },
-    { name: "Ctx Recall", baseline: 0.75, "V1": 0.89 }
-  ]}
-/>
+<Chart type="bar" title="RAGAS · BASELINE vs V1" data='[{"name":"Faithfulness","baseline":0.84,"V1":0.93},{"name":"Ctx Precision","baseline":0.75,"V1":0.87},{"name":"Ctx Recall","baseline":0.75,"V1":0.89}]' />
 
 <MetricGrid>
   <MetricBox label="Faithfulness" value="0.93" baseline="0.84" source="RAGAS" />

@@ -22,12 +22,7 @@ Raw scanned and digital pages are unstructured. Downstream document AI needs reg
 
 A fine-tuned YOLOv8 model exported to ONNX for cross-platform CPU/CUDA inference detects 11 region classes. PaddleOCR then extracts text per region, and the model outputs structured JSON with bounding boxes, confidence, and text: the clean substrate the rest of a document pipeline can build on.
 
-<ArchDiagram steps={[
-  { label: "Page image", desc: "scanned or digital" },
-  { label: "YOLOv8 → ONNX", desc: "11 region classes" },
-  { label: "PaddleOCR", desc: "text per region" },
-  { label: "Structured JSON", desc: "boxes · conf · text" }
-]} />
+<ArchDiagram steps='[{"label":"Page image","desc":"scanned or digital"},{"label":"YOLOv8 → ONNX","desc":"11 region classes"},{"label":"PaddleOCR","desc":"text per region"},{"label":"Structured JSON","desc":"boxes · conf · text"}]' />
 
 ## Evidence
 

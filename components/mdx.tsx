@@ -81,11 +81,16 @@ export function GlassBox({ children }: { children: ReactNode }) {
 export function ArchDiagram({
   steps,
 }: {
-  steps: { label: string; desc?: string }[];
+  // Accept a JSON string too: next-mdx-remote v6 doesn't pass object-array JSX
+  // expression props, so MDX authors pass steps='[{"label":"…"}]' instead.
+  steps?: string | { label: string; desc?: string }[];
 }) {
+  const items: { label: string; desc?: string }[] =
+    typeof steps === "string" ? JSON.parse(steps) : steps ?? [];
+  if (!items.length) return null;
   return (
     <ol className="my-8 flex flex-col gap-3 sm:flex-row sm:items-stretch sm:gap-0">
-      {steps.map((s, i) => (
+      {items.map((s, i) => (
         <li key={s.label} className="flex items-stretch sm:flex-1">
           <div className="glass glass-rim flex w-full flex-col justify-center gap-1 rounded-card px-4 py-3.5">
             <span className="font-mono text-2xs text-steel">
@@ -94,7 +99,7 @@ export function ArchDiagram({
             <span className="text-sm text-text">{s.label}</span>
             {s.desc && <span className="text-2xs text-muted">{s.desc}</span>}
           </div>
-          {i < steps.length - 1 && (
+          {i < items.length - 1 && (
             <div
               aria-hidden
               className="flex items-center justify-center px-1 text-muted sm:px-2"

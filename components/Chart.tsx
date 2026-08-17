@@ -26,15 +26,18 @@ const axis = { stroke: "#8C8C8C", fontSize: 11, fontFamily: "var(--font-jetbrain
 export function Chart({
   type = "bar",
   title,
-  data,
+  data: rawData,
   height = 300,
 }: {
   type?: "line" | "bar" | "area";
   title?: string;
-  data: Row[];
+  // Accept a JSON string too (next-mdx-remote v6 drops object-array JSX props).
+  data: Row[] | string;
   height?: number;
 }) {
-  if (!data?.length) return null;
+  const data: Row[] =
+    typeof rawData === "string" ? JSON.parse(rawData) : rawData ?? [];
+  if (!data.length) return null;
   const keys = Object.keys(data[0]);
   const xKey = keys.find((k) => typeof data[0][k] === "string") ?? keys[0];
   const series = keys.filter((k) => k !== xKey && typeof data[0][k] === "number");
