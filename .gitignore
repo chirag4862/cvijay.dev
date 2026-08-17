@@ -16,3 +16,7 @@ __pycache__
 
 # crash dumps / stray junk
 *.stackdump
+
+# tool artifacts
+.claude-flow/
+.superdesign/
