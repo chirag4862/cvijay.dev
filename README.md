@@ -46,6 +46,8 @@ summary: "One-line teaser shown in the feed."
 
 ## Authoring components (drop them into any `.mdx`, no import needed)
 
+> **Note on array props:** for `Chart` and `ArchDiagram`, pass the data as a **single-quoted JSON string** (as shown below), not a JS array literal. `next-mdx-remote` v6 doesn't pass object-array JSX expression props (`data={[…]}`) through, so a JSON string is the reliable form. `MetricBox`, `StackChips`, and `Callout` take normal props/children.
+
 These are registered globally, so you just write the tag with props:
 
 | Component | Example |
@@ -53,10 +55,10 @@ These are registered globally, so you just write the tag with props:
 | `MetricBox` | `<MetricBox label="Faithfulness" value="0.93" baseline="0.84" source="RAGAS" />` — shows the delta when `baseline` is given |
 | `MetricGrid` | wrap several `MetricBox`es: `<MetricGrid> … </MetricGrid>` |
 | `StackChips` | `<StackChips items={["FastAPI", "ONNX", "PaddleOCR"]} />` |
-| `Chart` | `<Chart type="bar" title="RAGAS" data={[{ name: "Faithfulness", baseline: 0.84, V1: 0.93 }]} />` (`type`: `bar` \| `line` \| `area`; every numeric key becomes a series) |
+| `Chart` | `<Chart type="bar" title="RAGAS" data='[{"name":"Faithfulness","baseline":0.84,"V1":0.93}]' />` (`type`: `bar` \| `line` \| `area`; every numeric key becomes a series) |
 | `Callout` | `<Callout type="note">…</Callout>` (`type`: `note` \| `tip` \| `warning`) |
 | `GlassBox` | `<GlassBox>…</GlassBox>` — generic glass container |
-| `ArchDiagram` | `<ArchDiagram steps={[{ label: "Query", desc: "user question" }, …]} />` — boxes-and-arrows flow |
+| `ArchDiagram` | `<ArchDiagram steps='[{"label":"Query","desc":"user question"}]' />` — boxes-and-arrows flow |
 | `Figure` | `<Figure src="/img/x.png" caption="…" />` — image via next/image; put the file in `public/` |
 
 ## Local development
