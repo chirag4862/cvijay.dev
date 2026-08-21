@@ -14,6 +14,8 @@ export type WorkMeta = {
   github?: string;
   status: string;
   order: number;
+  /** Up to two headline metrics for the index card, mirrored from the body evidence. */
+  metrics?: { label: string; value: string }[];
 };
 
 export type Work = WorkMeta & { content: string };
@@ -37,6 +39,14 @@ function toMeta(file: string): WorkMeta {
     github: data.github ? String(data.github) : undefined,
     status: String(data.status ?? ""),
     order: Number(data.order ?? 99),
+    metrics: Array.isArray(data.metrics)
+      ? data.metrics
+          .slice(0, 2)
+          .map((m: { label?: unknown; value?: unknown }) => ({
+            label: String(m.label ?? ""),
+            value: String(m.value ?? ""),
+          }))
+      : undefined,
   };
 }
 

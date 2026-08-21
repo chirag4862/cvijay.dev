@@ -17,9 +17,11 @@ import {
 
 type Row = Record<string, string | number>;
 
-const SERIES_COLORS = ["#5E86B0", "#E8915B", "#58C1C9", "#7FA3C4"];
+// Steel primary + cyan secondary + steel-container tones. Cyan (secondary) is
+// the "won" series, steel the baseline — matches the Technical Index palette.
+const SERIES_COLORS = ["#85d3dc", "#b9c8de", "#94a3b8", "#e1c19d"];
 
-const axis = { stroke: "#8C8C8C", fontSize: 11, fontFamily: "var(--font-jetbrains)" };
+const axis = { stroke: "#8e9197", fontSize: 11, fontFamily: "var(--font-jetbrains)" };
 
 // Pre-styled, palette-themed chart for MDX. Infers the category (x) axis from the
 // first string-valued key; every numeric key becomes a series.
@@ -42,26 +44,36 @@ export function Chart({
   const xKey = keys.find((k) => typeof data[0][k] === "string") ?? keys[0];
   const series = keys.filter((k) => k !== xKey && typeof data[0][k] === "number");
 
-  const grid = <CartesianGrid strokeDasharray="3 3" stroke="#242424" vertical={false} />;
+  const grid = (
+    <CartesianGrid
+      strokeDasharray="3 3"
+      stroke="rgba(185,200,222,0.12)"
+      vertical={false}
+    />
+  );
   const tooltip = (
     <Tooltip
-      cursor={{ fill: "rgba(255,255,255,0.03)" }}
+      cursor={{ fill: "rgba(185,200,222,0.06)" }}
       contentStyle={{
-        background: "#141414",
-        border: "1px solid #242424",
-        borderRadius: 12,
+        background: "#1b1b1c",
+        border: "1px solid rgba(185,200,222,0.2)",
+        borderRadius: 0,
         fontFamily: "var(--font-jetbrains)",
         fontSize: 12,
-        color: "#F5F5F5",
+        color: "#e5e2e3",
       }}
     />
   );
-  const legend = <Legend wrapperStyle={{ fontSize: 12, color: "#8C8C8C" }} />;
+  const legend = <Legend wrapperStyle={{ fontSize: 12, color: "#8e9197" }} />;
 
   return (
-    <figure className="my-8">
-      {title && <figcaption className="ref-index mb-3">{title}</figcaption>}
-      <div className="glass glass-rim rounded-card p-4 pt-6">
+    <figure className="my-10">
+      {title && (
+        <figcaption className="mb-3 font-mono-label text-mono-label text-primary/60">
+          {title}
+        </figcaption>
+      )}
+      <div className="border border-primary/20 bg-surface-container-low p-4 pt-6">
         <ResponsiveContainer width="100%" height={height}>
           {type === "line" ? (
             <LineChart data={data}>
@@ -112,7 +124,7 @@ export function Chart({
                   key={s}
                   dataKey={s}
                   fill={SERIES_COLORS[i % SERIES_COLORS.length]}
-                  radius={[4, 4, 0, 0]}
+                  radius={[0, 0, 0, 0]}
                   maxBarSize={54}
                 />
               ))}

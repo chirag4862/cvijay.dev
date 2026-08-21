@@ -58,3 +58,14 @@ export function formatDate(iso: string): string {
     day: "numeric",
   });
 }
+
+/** "AUG_2026" — the mono date marker used in the log index / archive rows. */
+export function formatMonthYear(iso: string): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d
+    .toLocaleDateString("en-US", { year: "numeric", month: "short" })
+    .toUpperCase()
+    .replace(" ", "_");
+}
