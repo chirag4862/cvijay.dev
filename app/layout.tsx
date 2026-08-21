@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Inter, JetBrains_Mono, Caveat } from "next/font/google";
+import { Literata, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
-import { Aurora } from "@/components/Aurora";
-import { BackgroundField } from "@/components/BackgroundField";
+import { Footer } from "@/components/Footer";
 
-const instrument = Instrument_Serif({
-  weight: "400",
-  style: ["italic", "normal"],
+const literata = Literata({
   subsets: ["latin"],
-  variable: "--font-instrument",
+  style: ["normal", "italic"],
+  variable: "--font-literata",
   display: "swap",
 });
 
@@ -22,13 +20,6 @@ const inter = Inter({
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains",
-  display: "swap",
-});
-
-const caveat = Caveat({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-caveat",
   display: "swap",
 });
 
@@ -58,21 +49,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrument.variable} ${inter.variable} ${jetbrains.variable} ${caveat.variable}`}
+      className={`dark ${literata.variable} ${inter.variable} ${jetbrains.variable}`}
     >
-      <body className="grain min-h-screen antialiased">
-        <Aurora />
-        <BackgroundField />
+      <body className="bg-noise min-h-screen bg-background text-on-background antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-surface focus:px-4 focus:py-2 focus:text-xs"
+          className="sr-only font-mono-label text-mono-label focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:border focus:border-primary focus:bg-background focus:px-4 focus:py-2"
         >
           Skip to content
         </a>
         <Nav />
-        <main id="main" className="relative z-[2]">
+        <main id="main" className="relative z-10">
           {children}
         </main>
+        <Footer />
       </body>
     </html>
   );

@@ -17,6 +17,9 @@ __pycache__
 # crash dumps / stray junk
 *.stackdump
 
+# design source archives (Stitch exports — not app source)
+*.zip
+
 # tool artifacts
 .claude-flow/
 .superdesign/
